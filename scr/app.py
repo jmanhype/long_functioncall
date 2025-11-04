@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 import logging
+import os
+from pathlib import Path
 
 from preprocess_docs import preprocess_docs, vector_stores, generate_embeddings
 from custom_pipeline import create_pipeline
@@ -12,7 +14,9 @@ import time
 if __name__ == '__main__':
 
     def preprocess():
-        doc_dir = r"C:\Users\johna\anaconda3\envs\longfunctioncall_env\long_functioncall\knowledge_base" # replace with your own directory
+        # Use relative path from project root
+        project_root = Path(__file__).parent.parent
+        doc_dir = project_root / "knowledge_base"
         
         with st.spinner("Preprocessing docs..."):
             time.sleep(5)

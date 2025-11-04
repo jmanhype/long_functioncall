@@ -1,0 +1,16 @@
+# Core dependencies
+numpy
+pandas
+sqlalchemy
+
+# Haystack ecosystem for document processing and retrieval
+farm-haystack[all]
+
+# OpenAI API
+openai>=1.0.0
+
+# Web UI
+streamlit
+
+# Development tools
+jupyterlab
