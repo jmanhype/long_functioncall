@@ -1,8 +1,31 @@
 import pandas as pd
+from typing import Any
 
 # Define the columns
-def update_dataframe(df, Product_reference_num, investment_objective, investment_strategy, investment_policy, ESG, fund_name):
-    
+def update_dataframe(
+    df: pd.DataFrame,
+    Product_reference_num: str,
+    investment_objective: str,
+    investment_strategy: str,
+    investment_policy: str,
+    ESG: str,
+    fund_name: str
+) -> pd.DataFrame:
+    """
+    Update or insert fund information into the dataframe.
+
+    Args:
+        df: The dataframe to update
+        Product_reference_num: FCA product reference number
+        investment_objective: Fund's investment objective
+        investment_strategy: Fund's investment strategy
+        investment_policy: Fund's investment policy
+        ESG: Whether fund is ESG-focused
+        fund_name: Name of the fund
+
+    Returns:
+        Updated dataframe with the new or modified record
+    """
     # Create a dictionary for the new record
     new_record = {
         'Product_reference_num': Product_reference_num,
